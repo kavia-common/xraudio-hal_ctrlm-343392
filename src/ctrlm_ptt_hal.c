@@ -127,7 +127,7 @@ uint32_t rf4ce_ptt_xraudio_hal_input_buffer_size_get(void) {
 }
 
 int32_t rf4ce_ptt_xraudio_hal_input_read(uint8_t *data, uint32_t size, xraudio_eos_event_t *eos_event) {
-   if(g_rf4ce_ptt.format.encoding == XRAUDIO_ENCODING_OPUS_XVP || g_rf4ce_ptt.format.encoding == XRAUDIO_ENCODING_OPUS) { // Some audio formats have variable length packets (OPUS).  To handle this, the packet size is prepended to each XVP packet
+   if(g_rf4ce_ptt.format.encoding == XRAUDIO_ENCODING_OPUS_XVP) { // Some audio formats have variable length packets (OPUS).  To handle this, the packet size is prepended to each XVP packet
       uint8_t packet_size = 0xFF;
 
       errno = 0;
