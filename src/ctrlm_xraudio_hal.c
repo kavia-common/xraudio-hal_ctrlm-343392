@@ -579,6 +579,7 @@ bool ctrlm_xraudio_hal_input_session_begin(ctrlm_hal_input_object_t object, cons
       session_begin.header.type   = XRAUDIO_MSG_TYPE_SESSION_BEGIN;
       session_begin.header.source = ctrlm_hal_input_device_to_xraudio(obj, input_params->device);;
       session_begin.format        = input_params->input_format;
+      session_begin.uuid          = input_params->uuid;
 
       if(input_params->require_stream_params) {
          if(obj->xraudio_input_stream_params_get == NULL) {

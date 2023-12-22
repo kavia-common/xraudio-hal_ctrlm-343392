@@ -23,6 +23,7 @@
 #define SRC_CTRLM_XRAUDIO_HAL_H_
 
 #include "xraudio_hal.h"
+#include <uuid/uuid.h>
 
 typedef void * ctrlm_hal_input_object_t;
 
@@ -39,6 +40,7 @@ typedef struct {
    ctrlm_hal_input_device_t device;
    xraudio_input_format_t   input_format;
    int                      fd;
+   const uuid_t *           uuid;
    bool                     require_stream_params;
    bool                     begin_session;
 } ctrlm_hal_input_params_t;
